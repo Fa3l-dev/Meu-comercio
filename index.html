@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeuComércio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-box">
+      <div class="runner-scene" aria-hidden="true">
+        <svg class="runner-svg" viewBox="0 0 220 130" width="210" height="125" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="speed-lines">
+            <line x1="14" y1="44" x2="54" y2="44" stroke="#ff6a00" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="22" y1="62" x2="50" y2="62" stroke="#ff6a00" stroke-width="6.5" stroke-linecap="round" />
+          </g>
+
+          <g class="runner-figure">
+            <circle cx="114" cy="24" r="13.5" fill="#ffffff" />
+            <path
+              d="M104 54 L76 74 L60 98"
+              stroke="#ffffff"
+              stroke-width="13"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M111 40 L103 65"
+              stroke="#ffffff"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+            <path
+              d="M103 65 L127 77 L135 99"
+              stroke="#ffffff"
+              stroke-width="13"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M109 46 L128 60 L144 58"
+              stroke="#ffffff"
+              stroke-width="11.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <g class="parcel-box">
+              <polygon points="131,42 154,32 176,41 153,52" fill="#ff852e" />
+              <polygon points="131,42 153,52 153,77 131,67" fill="#ff6a00" />
+              <polygon points="153,52 176,41 176,66 153,77" fill="#d95700" />
+              <line x1="142" y1="37" x2="164" y2="46" stroke="#0a0a0a" stroke-width="3" />
+              <line x1="153" y1="52" x2="153" y2="77" stroke="#0a0a0a" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <line class="ground-line" x1="58" y1="108" x2="168" y2="108" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+        </svg>
+      </div>
+
+      <div class="splash-brand">
+        <span class="brand-white">Meu</span>
+        <span class="brand-orange">Comércio</span>
+      </div>
+      <p>Carregando o sistema...</p>
+    </div>
+  </div>
+
+  <section id="auth-view" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <div class="auth-brand-row" aria-hidden="true">
+        <svg viewBox="0 0 120 70" width="52" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="4" y1="22" x2="24" y2="22" stroke="#ff6a00" stroke-width="4" stroke-linecap="round" />
+          <line x1="8" y1="32" x2="22" y2="32" stroke="#ff6a00" stroke-width="4" stroke-linecap="round" />
+          <circle cx="58" cy="13" r="7.5" fill="#ffffff" />
+          <path d="M52 29 L36 40 L27 54" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M56 21 L52 35" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" />
+          <path d="M52 35 L66 42 L71 55" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M55 25 L66 32 L76 31" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="69,22 82,16 95,21 82,27" fill="#ff852e" />
+          <polygon points="69,22 82,27 82,42 69,36" fill="#ff6a00" />
+          <polygon points="82,27 95,21 95,35 82,42" fill="#d95700" />
+        </svg>
+        <span class="auth-brand-text">Meu <strong>Comércio</strong></span>
+      </div>
+
+      <h1>Entrar no Painel</h1>
+      <p class="subtitle">Gestão simples de estoque e vendas</p>
+
+      <form id="auth-form">
+        <div class="field">
+          <label for="email-input">E-mail</label>
+          <input id="email-input" type="email" required placeholder="seu@email.com" />
+        </div>
+
+        <div class="field">
+          <label for="password-input">Senha</label>
+          <input id="password-input" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" />
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" id="login-btn" class="btn primary">Entrar</button>
+          <button type="button" id="register-btn" class="btn secondary">Criar Conta</button>
+        </div>
+      </form>
+
+      <p id="auth-error" class="error-msg"></p>
+    </div>
+  </section>
+
+  <main id="app-view" class="app-wrapper hidden">
+    <header class="topbar">
+      <div class="store-hero">
+        <div id="store-logo-display" class="store-logo-frame">
+          <span class="store-logo-placeholder">🏪</span>
+        </div>
+
+        <div class="store-hero-info">
+          <div class="brand-chip-row">
+            <span class="powered-brand" title="Sistema Meu Comércio">
+              <svg viewBox="0 0 120 70" width="24" height="14" fill="none" aria-hidden="true">
+                <line x1="4" y1="22" x2="24" y2="22" stroke="#ff6a00" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="8" y1="32" x2="22" y2="32" stroke="#ff6a00" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="58" cy="13" r="7.5" fill="#ffffff" />
+                <path d="M52 29 L36 40 L27 54" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M56 21 L52 35" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M52 35 L66 42 L71 55" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M55 25 L66 32 L76 31" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <polygon points="69,22 82,16 95,21 82,27" fill="#ff852e" />
+                <polygon points="69,22 82,27 82,42 69,36" fill="#ff6a00" />
+                <polygon points="82,27 95,21 95,35 82,42" fill="#d95700" />
+              </svg>
+              <span>Meu <strong>Comércio</strong></span>
+            </span>
+            <span id="user-badge" class="badge"></span>
+          </div>
+
+          <h1 id="store-name-display">Meu Comércio</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="toggle-store-editor-btn" class="btn ghost small">Editar Loja</button>
+        <button id="logout-btn" class="btn ghost small">Sair</button>
+      </div>
+    </header>
+
+    <section id="store-profile-panel" class="card store-editor-card hidden">
+      <div class="card-header-row">
+        <h2>Identidade do Comércio</h2>
+        <button type="button" id="close-store-editor-btn" class="btn ghost small">Fechar</button>
+      </div>
+
+      <form id="store-profile-form">
+        <div class="store-editor-grid">
+          <div class="logo-upload-box">
+            <div id="logo-preview-box" class="logo-preview-circle">
+              <span class="store-logo-placeholder">🏪</span>
+            </div>
+            <label for="store-logo-input" class="btn secondary small">Escolher Foto / Logo</label>
+            <input id="store-logo-input" type="file" accept="image/*" class="hidden" />
+            <button type="button" id="remove-logo-btn" class="btn ghost small">Remover Foto</button>
+            <span class="item-sub">PNG, JPG ou WEBP (redimensionada automaticamente)</span>
+          </div>
+
+          <div class="store-editor-fields">
+            <div class="field">
+              <label for="store-name-input">Nome do comércio</label>
+              <input
+                id="store-name-input"
+                type="text"
+                maxlength="60"
+                required
+                placeholder="Ex.: Mercearia do João"
+              />
+            </div>
+
+            <div class="store-editor-actions">
+              <button type="submit" id="save-store-btn" class="btn primary">Salvar Nome e Foto</button>
+              <span id="store-profile-status" class="item-sub"></span>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <nav class="tabs-bar" aria-label="Navegação principal">
+      <button type="button" class="tab-btn active" data-tab="stock">Estoque</button>
+      <button type="button" class="tab-btn" id="sales-tab-btn" data-tab="sales">Vendas</button>
+      <button type="button" class="tab-btn" data-tab="analytics">Resumo</button>
+      <button type="button" class="tab-btn" data-tab="notices">Avisos</button>
+    </nav>
+
+    <section id="tab-stock" class="tab-panel active">
+      <div class="panels-grid">
+        <div id="merchant-product-card" class="card">
+          <h2>Cadastrar Produto</h2>
+          <form id="product-form">
+            <div class="field">
+              <label for="prod-name">Nome do produto</label>
+              <input id="prod-name" type="text" required placeholder="Ex.: Camiseta Básica" />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="prod-price">Preço (R$)</label>
+                <input id="prod-price" type="number" step="0.01" min="0.01" required placeholder="49.90" />
+              </div>
+              <div class="field">
+                <label for="prod-stock">Estoque inicial</label>
+                <input id="prod-stock" type="number" min="0" required placeholder="10" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="prod-min-stock">Alerta de estoque baixo</label>
+              <input id="prod-min-stock" type="number" min="0" value="3" required />
+            </div>
+            <button type="submit" class="btn primary full">Salvar Produto</button>
+          </form>
+        </div>
+
+        <div class="card stock-list-card">
+          <div class="card-header-row">
+            <h2>Estoque &amp; Alertas</h2>
+            <span id="stock-count" class="item-sub"></span>
+          </div>
+
+          <div class="search-box">
+            <input
+              id="stock-search-input"
+              type="search"
+              placeholder="Buscar produto pelo nome..."
+              autocomplete="off"
+            />
+            <button type="button" id="clear-search-btn" class="btn ghost small hidden">Limpar</button>
+          </div>
+
+          <div id="suggestions-box" class="suggestions-box hidden"></div>
+
+          <ul id="products-list" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sales" class="tab-panel hidden">
+      <div class="panels-grid">
+        <div id="merchant-sale-card" class="card">
+          <h2>Registrar Venda</h2>
+          <form id="sale-form">
+            <div class="field">
+              <label for="sale-product">Produto</label>
+              <select id="sale-product" required>
+                <option value="">Selecione um produto...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sale-qty">Quantidade</label>
+              <input id="sale-qty" type="number" min="1" value="1" required />
+            </div>
+            <p id="sale-preview" class="sale-preview">Total: R$ 0,00</p>
+            <button type="submit" class="btn primary full">Confirmar Venda</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Histórico de Vendas</h2>
+          <ul id="sales-list" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-analytics" class="tab-panel hidden">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Vendas hoje</span>
+          <strong id="stat-day">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span>Últimos 7 dias</span>
+          <strong id="stat-week">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span>Este mês</span>
+          <strong id="stat-month">R$ 0,00</strong>
+        </div>
+        <div class="stat-card">
+          <span>Este ano</span>
+          <strong id="stat-year">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <div id="admin-sales-card" class="card hidden">
+        <h2>Todas as Vendas (Visão Admin)</h2>
+        <ul id="admin-sales-list" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="tab-notices" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Avisos de Movimentação</h2>
+          <span id="notices-count" class="item-sub"></span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar avisos">
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="added">Adicionados</button>
+          <button type="button" class="filter-btn" data-filter="restocked">Repostos</button>
+          <button type="button" class="filter-btn" data-filter="sold">Vendidos</button>
+        </div>
+
+        <ul id="notices-list" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="live-clock" class="live-clock" aria-live="polite"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
